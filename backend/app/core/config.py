@@ -1,3 +1,4 @@
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -16,12 +17,20 @@ class Settings(BaseSettings):
     # Email through Resend's HTTP API. While the key is empty, emails are printed in the
     # server terminal instead of sent (development only).
     resend_api_key: str = ""
-    mail_from: str = "Shop Manager <no-reply@mail.yourdomain.com>"
+    mail_from: str = "Shop Manager <no-reply@example.com>"
 
     # How many proxies sit in front of the server (0 on your laptop, 1 behind Render's proxy)
     trusted_proxy_count: int = 0
 
     model_config = SettingsConfigDict(env_file=".env")
+
+    @field_validator("database_url")
+    @classmethod
+    def use_asyncpg(cls, v: str) -> str:
+        for prefix in ("postgres://", "postgresql://"):
+            if v.startswith(prefix):
+                return "postgresql+asyncpg://" + v[len(prefix):]
+        return v
 
 
 settings = Settings()
