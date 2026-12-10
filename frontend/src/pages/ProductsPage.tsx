@@ -335,9 +335,6 @@ export default function ProductsPage() {
           <div className="space-y-1 rounded-lg border p-4 text-sm">
             <p className="font-medium">No products yet</p>
             <p className="text-muted-foreground">Add your products first, then they appear here.</p>
-            <Link to="/products" className="inline-block underline">
-              Go to Products
-            </Link>
           </div>
         )}
         {products && products.length > 0 && filtered.length === 0 && (
