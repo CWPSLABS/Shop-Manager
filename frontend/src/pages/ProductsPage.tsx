@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react"
 import type { FormEvent } from "react"
-import { Link, useNavigate } from "react-router-dom"
+import { Link } from "react-router-dom"
 import { useLiveQuery } from "dexie-react-hooks"
 import { toast } from "sonner"
 import EditProductDialog from "@/components/EditProductDialog"
@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { tokens } from "@/lib/api"
 import { createCategoryLocal } from "@/lib/categories"
 import { db } from "@/lib/db"
 import { formatMoney } from "@/lib/money"
@@ -247,7 +246,6 @@ export default function ProductsPage() {
   const [categoryOpen, setCategoryOpen] = useState(false)
   const [stockFor, setStockFor] = useState<Product | null>(null)
   const [editing, setEditing] = useState<Product | null>(null)
-  const navigate = useNavigate()
   const online = useOnline()
 
   const products = useLiveQuery(() => db.products.orderBy("name").toArray(), [])
@@ -277,12 +275,6 @@ export default function ProductsPage() {
   }, [products, search, activeCat])
 
   const { visible, remaining, showMore } = useShowMore(filtered, `${search}|${activeCat}`)
-
-  function logout() {
-    if (pending > 0 && !confirm("You have changes that haven't synced yet. Log out anyway?")) return
-    tokens.clear()
-    navigate("/login", { replace: true })
-  }
 
   return (
     <div className="mx-auto max-w-2xl pb-20">
