@@ -34,13 +34,13 @@ const SECTIONS: Section[] = [
         items: [
           "Open the app address on your phone and tap 'Create an account'. Enter your shop name, your name, an email you can open, and a password of at least 8 characters. You become the Owner.",
           "Install the app. On Android (Chrome), open the browser menu and tap 'Install app' or 'Add to Home screen'. On iPhone (Safari), tap Share, then 'Add to Home Screen'. It then opens like any other app.",
-          "Create a Category. Go to 'Create Product' tab, create a category of your product, by clicking the 'Create Category' button, category created is added to the form you fill, whenever adding a Product, Do not add the same category of a product twice.",
+          "Create a Category. Go to 'Products' tab, create a category of your product, by clicking the 'Create Category' button, category created is added to the form you fill, whenever adding a Product, Do not add the same category of a product twice.",
           "Add your products. After creating a category, click 'Add Product' for one product at a time, or click 'Import products from a spreadsheet' to add many products at once.",
           "Check your stock. Every product shows 'Stock:' and a number. Click it to edit the number, after you count your shelf or take records, Products with serial numbers being tracked, have their stocks added automatically after entering their serial numbers or IMEI.",
-          "Make a sale. Click 'Sell Product' to make a sale, then find it by clicking Sales History. You can undo a sale with the 'Return' button, so your stock and reports stay correct.",
-          "Add your staff(Cashier, etc) under Management, then 'Staff Accounts Page'. ",
-          "Check Reports. You can access your monthly sales, profits, returned items, etc by clicking 'Reports Page'.",
-          "Check Customer Debts. Access all customers with debts by clicking 'Customer Debts'. "
+          "Make a sale. Click 'Sell' to make a sale, then find it by clicking History. You can undo a sale with the 'Return Item' button, so your stock and reports stay correct.",
+          "Add your staff(Cashier, etc) under Profiles, then 'Staff Accounts Page'. ",
+          "Check Reports. You can access your monthly sales, profits, returned items, etc by clicking 'Reports'.",
+          "Check Customer Debts. Access all customers with debts by clicking 'Debts'. "
         ],
       },
       {
@@ -56,12 +56,12 @@ const SECTIONS: Section[] = [
       {
         type: "list",
         items: [
-          "Sell Product: make a sale.",
-          "Sales History: your past sales. Search them, reprint receipts and process returns.",
-          "Create Product: your catalogue and stock levels. Add, edit and import products.",
-          "Customer Debts: customers who owe you money, and the payments they are to make.",
-          "Reports Page: totals, profit and best sellers (owners and managers only).",
-          "Management: manage your account, staff accounts, password and log out.",
+          "Sell: make a sale.",
+          "History: your past sales. Search them, reprint receipts and process returns.",
+          "Products: your catalogue and stock levels. Add, edit and import products.",
+          "Debts: customers who owe you money, and the payments they are to make.",
+          "Reports: totals, profit and best sellers (owners and managers only).",
+          "Profiles: manage your account, staff accounts, password and log out.",
         ],
       },
     ],
@@ -70,7 +70,7 @@ const SECTIONS: Section[] = [
     id: "products",
     title: "Adding and editing products",
     blocks: [
-      { type: "p", text: "Go to Create Product and tap 'Add Product'. Fill in:" },
+      { type: "p", text: "Go to Products and tap 'Add Product'. Fill in:" },
       {
         type: "list",
         items: [
@@ -95,7 +95,7 @@ const SECTIONS: Section[] = [
       {
         type: "steps",
         items: [
-          "Go to Create Product and tap 'Import products from a spreadsheet'.",
+          "Go to Products and tap 'Import products from a spreadsheet'.",
           "Tap 'Download template' to see the layout, or use your own list.",
           "In Excel or Google Sheets, write one product per row, with the column names in the first row. Save the file as CSV, or select the cells, copy them, and paste them into the box on the page.",
           "Check that each column is matched to the right field. The app guesses, and you can change any of them. Name and price are required.",
@@ -143,7 +143,7 @@ const SECTIONS: Section[] = [
       {
         type: "steps",
         items: [
-          "Open the Sell Product tab. Search by name, SKU or barcode, or tap a category button.",
+          "Open the Sell tab. Search by name, SKU or barcode, or tap a category button.",
           "Tap a product to add it to the cart. Tap it again to add one more.",
           "Tap 'View cart'. Use + and − to change quantities.",
           "Choose how the customer pays: Cash, MoMo or Credit.",
@@ -217,7 +217,7 @@ const SECTIONS: Section[] = [
         items: [
           "'Print receipt' opens the print screen of your phone or computer. If you don't have a printer, choose 'Save as PDF'.",
           "'Send via WhatsApp' opens WhatsApp with the receipt written out. Choose the customer to send it to. This needs internet.",
-          "'This is right after you complete a sale in Sell Product'",
+          "'This is right after you complete a sale in the Sell tab'",
           "You can reprint any receipt later from the Sales History tab.",
         ],
       },
@@ -230,7 +230,7 @@ const SECTIONS: Section[] = [
       {
         type: "steps",
         items: [
-          "Open the Sales History tab, find the sale (search by receipt, customer, product or IMEI) and tap 'Return Product'.",
+          "Open the SHistory tab, find the sale (search by receipt, customer, product or IMEI) and tap 'Return Product'.",
           "Choose the items and how many are coming back.",
           "Leave 'Put back in stock' ticked if the item can be sold again. Untick it if it is damaged.",
           "Choose the refund: Cash, MoMo, or 'Off debt' (for a credit sale, this reduces what the customer owes).",
@@ -293,7 +293,7 @@ const SECTIONS: Section[] = [
       {
         type: "steps",
         items: [
-          "Open Management, then 'Staff Accounts Page', and tap 'Add Staff'. Enter their name, an email (it is only their login name, so something like ama@yourshop.com is fine), a role and a temporary password.",
+          "Open Profiles, then 'Staff Accounts Page', and tap 'Add Staff'. Enter their name, an email (it is only their login name, so something like ama@yourshop.com is fine), a role and a temporary password.",
           "Send them the login details with 'Copy' or 'WhatsApp'. Ask them to change the password in Management after signing in.",
           "To stop someone, tap their name and untick 'Account is active'. They are signed out within a minute or two.",
           "To reset a forgotten password, tap their name, choose a new password and send it to them.",
@@ -320,7 +320,7 @@ const SECTIONS: Section[] = [
       {
         type: "list",
         items: [
-          "Change your password: Go to Management, then 'Change password'. This signs you out on your other phones.",
+          "Change your password: Go to Profiles, then 'Change password'. This signs you out on your other phones.",
           "Forgot your password: on the sign-in page tap 'Forgot password?', enter your email and open the link we send you. It works once and expires after 60 minutes. Check your spam folder.",
           "Staff members: ask your shop owner to reset your password.",
           "After several wrong passwords, signing in is paused for about 15 minutes. Wait, then try again.",
@@ -336,7 +336,7 @@ const SECTIONS: Section[] = [
         type: "steps",
         items: [
           "Get online and check that nothing is waiting to sync.",
-          "Open Reports Page, Today. Compare 'Cash' with the cash in your drawer, and 'MoMo' with your MoMo history.",
+          "Open Reports, Today. Compare 'Cash' with the cash in your drawer, and 'MoMo' with your MoMo history.",
           "Open Customer Debts and observe any debts owned you.",
           "Look at the 'Out of stock' list and plan your next order.",
         ],
@@ -358,10 +358,10 @@ const SECTIONS: Section[] = [
           "Changes stay 'waiting to sync': check your internet and keep the app open for a minute. If a message says a change was turned down, read it. It tells you what to fix.",
           "I can't see Reports Page, Add, Edit or Return: your account is a cashier account. Ask the shop owner.",
           "I made a wrong sale: Sales History tab, 'Return'. Sales can't be deleted, so your records stay trustworthy.",
-          "A product has the wrong price: Create Product, 'Edit'. Old sales keep the price they were sold at.",
+          "A product has the wrong price: Go to Products, 'Edit'. Old sales keep the price they were sold at.",
           "Stock shows a negative number: you sold more than was recorded. Enter any missing deliveries, or use 'Set count'.",
           "'Already registered' for a serial number: that IMEI is already in the system. Search for it in the Sales tab to see where it went.",
-          "I can't print: use 'Save as PDF', or send the receipt on WhatsApp.",
+          "I can't print: use 'Save as PDF', or send the receipt on WhatsApp. The app doesnt have a physical printer setup functionality yet",
           "My phone was lost or stolen: change your password in Management. That signs the old phone out. Deactivate any staff account that was on it.",
           "I have a new phone: sign in with your email and password. Your data downloads once the phone is online.",
         ],
@@ -417,7 +417,7 @@ export default function GuidePage() {
         <Link to={signedIn ? "/" : "/login"} className="text-xs text-muted-foreground underline">
           {signedIn ? "Back to the app" : "Sign in"}
         </Link>
-        <h1 className="text-lg font-semibold">How to use Bolster</h1>
+        <h1 className="text-lg font-semibold">How to Use</h1>
       </header>
 
       <div className="space-y-4 p-4">
