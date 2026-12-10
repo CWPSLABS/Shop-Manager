@@ -203,7 +203,7 @@ export default function SalesPage() {
 
         {products === undefined && <p className="text-sm text-muted-foreground">Loading...</p>}
         {products && filtered.length === 0 && (
-          <p className="text-sm text-muted-foreground">No products found.</p>
+          <p className="text-sm text-muted-foreground">No sales found, make your first sale.</p>
         )}
 
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
