@@ -235,7 +235,7 @@ export default function SalesPage() {
       </div>
 
       {cart.length > 0 && (
-        <div className="fixed inset-x-0 bottom-14 z-10 border-t bg-background p-3">
+          <div className="fixed inset-x-0 bottom-[calc(3.5rem_+_env(safe-area-inset-bottom))] z-10 border-t bg-background p-3">
           <div className="mx-auto max-w-2xl">
             <Button className="w-full" size="lg" onClick={() => setCheckoutOpen(true)}>
               View cart ({count}) · {formatMoney(total)}
