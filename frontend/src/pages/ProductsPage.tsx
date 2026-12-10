@@ -286,28 +286,25 @@ export default function ProductsPage() {
 
   return (
     <div className="mx-auto max-w-2xl pb-20">
-      <header className="sticky top-0 z-10 border-b bg-background p-4">
-        <div className="flex items-center justify-between">
-          <h1 className="text-lg font-semibold">Products</h1>
-          <div className="flex gap-2">
-            {canManage && <Button onClick={() => setProductOpen(true)}>Add Product</Button>}
-            {canManage && (
-              <Button variant="outline" onClick={() => setCategoryOpen(true)}>
-                Create Category
-              </Button>
-            )}
-            <Button variant="outline" onClick={logout}>
-              Log out
-            </Button>
-          </div>
-        </div>
+           <header className="sticky top-0 z-10 border-b bg-background p-4">
+        <h1 className="text-lg font-semibold">Products</h1>
         <p className="mt-1 text-xs text-muted-foreground">
           {reachable ? "Online" : "Offline"}
           {pending > 0 && ` · ${pending} waiting to sync`}
           {lastSynced && ` · Synced ${new Date(lastSynced.value).toLocaleTimeString()}`}
         </p>
+        {canManage && (
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Button size="sm" onClick={() => setProductOpen(true)}>
+              Add Product
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => setCategoryOpen(true)}>
+              Create Category
+            </Button>
+          </div>
+        )}
       </header>
-
+      
       <div className="space-y-3 p-4">
         <Input
           placeholder="Search name, SKU or barcode"
@@ -342,11 +339,19 @@ export default function ProductsPage() {
           </div>
         )}
 
-        {products === undefined && <p className="text-sm text-muted-foreground">Loading...</p>}
-        {products && filtered.length === 0 && (
+       {products && products.length === 0 && (
+          <div className="space-y-1 rounded-lg border p-4 text-sm">
+            <p className="font-medium">No products yet</p>
+            <p className="text-muted-foreground">Add your products first, then they appear here.</p>
+            <Link to="/products" className="inline-block underline">
+              Go to Products
+            </Link>
+          </div>
+        )}
+        {products && products.length > 0 && filtered.length === 0 && (
           <p className="text-sm text-muted-foreground">No products found.</p>
         )}
-
+        
         <ul className="divide-y rounded-lg border">
           {visible.map((p) => {
             const qty = stockMap.get(p.id) ?? 0
