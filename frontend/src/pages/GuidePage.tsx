@@ -88,6 +88,40 @@ const SECTIONS: Section[] = [
       },
     ],
   },
+  
+    {
+    id: "options",
+    title: "Products with options (for example air conditioners by horsepower)",
+    blocks: [
+      {
+        type: "p",
+        text: "Some products come in several sizes, such as an AC in 1 HP, 1.5 HP and 2 HP. Each size has its own price and its own stock, so the app keeps each one as its own product.",
+      },
+      {
+        type: "steps",
+        items: [
+          "Go to Products and tap 'Add with Options'.",
+          "Type the product name once, for example 'Midea Split AC', and choose a category.",
+          "Tap the sizes you sell. Use the box to add one that isn't listed, such as '12000 BTU'.",
+          "Enter the price, cost and number in stock for each size.",
+          "Tap 'Create'. Each size appears as its own product, for example 'Midea Split AC 1.5 HP'.",
+        ],
+      },
+      {
+        type: "tip",
+        text: "To add another size later, use 'Add with Options' again with the same name and tick only the new size. To change one size's price, tap 'Edit' under it.",
+      },
+    ],
+  },
+  
+  
+  
+  
+  
+  
+  
+  
+  
   {
     id: "import",
     title: "Adding many products at once (import)",
