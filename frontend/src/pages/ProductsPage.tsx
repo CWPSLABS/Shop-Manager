@@ -17,6 +17,7 @@ import type { Category, Product } from "@/lib/types"
 import { useOnline } from "@/lib/useOnline"
 import { useShowMore } from "@/lib/useShowMore"
 import { cn } from "@/lib/utils"
+import AddWithOptionsDialog from "@/components/AddWithOptionsDialog"
 
 const emptyForm = {
   name: "",
@@ -244,6 +245,7 @@ export default function ProductsPage() {
   const [activeCat, setActiveCat] = useState<string | null>(null)
   const [productOpen, setProductOpen] = useState(false)
   const [categoryOpen, setCategoryOpen] = useState(false)
+  const [optionsOpen, setOptionsOpen] = useState(false)
   const [stockFor, setStockFor] = useState<Product | null>(null)
   const [editing, setEditing] = useState<Product | null>(null)
   const online = useOnline()
@@ -290,6 +292,10 @@ export default function ProductsPage() {
             <Button size="sm" onClick={() => setProductOpen(true)}>
               Add Product
             </Button>
+            <Button size="sm" variant="outline" onClick={() => setOptionsOpen(true)}>
+              Add with Options
+            </Button>
+            
             <Button size="sm" variant="outline" onClick={() => setCategoryOpen(true)}>
               Create Category
             </Button>
@@ -409,6 +415,7 @@ export default function ProductsPage() {
         categories={categories}
         onClose={() => setEditing(null)}
       />
+     <AddWithOptionsDialog open={optionsOpen} onOpenChange={setOptionsOpen} categories={categories} />
     </div>
   )
 }
